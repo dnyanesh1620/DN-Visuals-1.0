@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DN Visuals 1.0 — Photography, creative edits and tutorials.">
+<title>DN Visuals 1.0 | Photography Studio</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--gold:#d6ad5b;--gold2:#f2d18a;--text:#f7f3eb;--muted:#aaa39a;--line:#30291d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#090909ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:1.3rem;font-weight:900;letter-spacing:1.2px}.brand span{color:var(--gold)}.links{display:flex;gap:24px;align-items:center;font-size:.92rem;color:#ddd}.links a:hover{color:var(--gold)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 12px;border-radius:8px}
+.hero{min-height:590px;display:grid;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080808 0%,#080808ed 38%,#08080845 100%),url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 28%);pointer-events:none}.hero-content{position:relative;z-index:1;padding:90px 0;max-width:650px}.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:.76rem;font-weight:bold}.hero h1{font-size:clamp(2.7rem,7vw,5.7rem);line-height:1.02;margin:18px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#d0cbc3;max-width:520px;font-size:1.08rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:4px;font-weight:700;border:1px solid var(--gold);transition:.2s}.btn.gold{background:var(--gold);color:#111}.btn.gold:hover{background:var(--gold2)}.btn.outline{color:var(--gold)}.btn.outline:hover{background:#d6ad5b18}
+section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:5px 0}.section-head p{color:var(--muted);margin:0}.goldline{width:55px;height:3px;background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.photo{position:relative;overflow:hidden;border-radius:8px;background:var(--panel);min-height:240px;border:1px solid #29231a}.photo img{width:100%;height:300px;object-fit:cover;display:block;transition:transform .5s}.photo:hover img{transform:scale(1.05)}.photo .tag{position:absolute;bottom:14px;left:14px;background:#080808c9;padding:6px 11px;border:1px solid #d6ad5b66;color:var(--gold2);font-size:.78rem;border-radius:30px}
+.tutorials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tutorial{background:var(--panel);border:1px solid #29231a;padding:24px;border-radius:8px}.num{color:var(--gold);font-size:.8rem;letter-spacing:2px}.tutorial h3{margin:10px 0}.tutorial p{color:var(--muted);font-size:.95rem}.ba{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ba figure{margin:0;position:relative}.ba img{width:100%;height:310px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.ba figcaption{color:var(--gold);margin-top:8px;font-weight:bold}
+.contact{background:linear-gradient(135deg,#17130c,#0b0b0b);border:1px solid var(--line);padding:36px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:25px}.contact h2{margin:0 0 8px}.contact p{color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.admin-launch{position:fixed;right:16px;bottom:16px;z-index:20;background:#17130c;border:1px solid var(--gold);color:var(--gold);border-radius:50px;padding:10px 16px;box-shadow:0 8px 30px #0008}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#000c;padding:20px;overflow:auto}.modal.show{display:block}.admin-box{max-width:680px;margin:5vh auto;background:#111;border:1px solid var(--gold);border-radius:12px;padding:24px}.admin-box h2{margin-top:0}.admin-box input,.admin-box textarea{width:100%;background:#080808;border:1px solid #4b402b;color:white;padding:11px;border-radius:6px;margin:7px 0 14px}.admin-box label{color:var(--gold2);font-size:.9rem}.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-actions{display:flex;gap:10px;flex-wrap:wrap}.small{font-size:.8rem;color:var(--muted)}.close{float:right;background:none;color:var(--gold);border:1px solid var(--line);padding:5px 10px;border-radius:6px}
+@media(max-width:760px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#0b0b0b;flex-direction:column;padding:20px;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.grid,.tutorials{grid-template-columns:1fr 1fr}.hero{min-height:540px;background-position:62% center}.contact{display:block}.contact .btn{margin-top:20px}}
+@media(max-width:520px){.grid,.tutorials,.ba{grid-template-columns:1fr}.photo img{height:270px}.hero-content{padding:70px 0}.section-head{display:block}.section-head p{margin-top:8px}.admin-row{grid-template-columns:1fr}.contact{padding:25px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home">DN <span>VISUALS</span> 1.0</a>
+<nav class="links" id="navlinks"><a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#beforeafter">Before / After</a><a href="#tutorials">Tutorials</a><a href="#contact">Contact</a></nav>
+<button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-content">
+<div class="eyebrow">Photography • Editing • Creativity</div>
+<h1>Every Frame<br><em>Tells a Story.</em></h1>
+<p>Welcome to DN Visuals 1.0 — a creative space for photography, stunning edits and simple mobile photo-editing tutorials.</p>
+<div class="actions"><a class="btn gold" href="#gallery">Explore Gallery</a><a class="btn outline" href="#contact">Contact Us</a></div>
+</div></section>
+<section id="gallery"><div class="wrap">
+<div class="section-head"><div><div class="goldline"></div><h2>Featured Gallery</h2><p>A selection of moments, portraits and creative frames.</p></div></div>
+<div class="grid" id="galleryGrid">
+<div class="photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Portrait photography"><span class="tag">Portrait</span></div>
+<div class="photo"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Wedding photography"><span class="tag">Wedding</span></div>
+<div class="photo"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85" alt="Nature photography"><span class="tag">Nature</span></div>
+</div></div></section>
+<section id="beforeafter" style="background:#0e0e0e"><div class="wrap">
+<div class="section-head"><div><div class="goldline"></div><h2>Before / After</h2><p>Showcase your editing transformation.</p></div></div>
+<div class="ba"><figure><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&q=85" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85'" alt="Before edit"><figcaption>BEFORE — Original</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85" alt="After edit"><figcaption>AFTER — Final Edit</figcaption></figure></div>
+</div></section>
+<section id="tutorials"><div class="wrap">
+<div class="section-head"><div><div class="goldline"></div><h2>Latest Tutorials</h2><p>Learn photography and mobile editing step by step.</p></div></div>
+<div class="tutorials">
+<article class="tutorial"><div class="num">TUTORIAL 01</div><h3>Mobile Photo Editing</h3><p>Learn basic light, contrast, color and sharpness adjustments on your phone.</p></article>
+<article class="tutorial"><div class="num">TUTORIAL 02</div><h3>Portrait Retouching</h3><p>Simple tips for natural skin tones, clean details and professional-looking portraits.</p></article>
+<article class="tutorial"><div class="num">TUTORIAL 03</div><h3>Instagram-Ready Photos</h3><p>Prepare your images with balanced colors, crop and export settings for social media.</p></article>
+</div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div><div class="eyebrow">Let's work together</div><h2>Have a project in mind?</h2><p>For bookings, collaborations or questions, message DN Visuals 1.0.</p></div><a class="btn gold" id="whatsappLink" href="https://wa.me/918169845484" target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> DN Visuals 1.0. All rights reserved.</span><span>Made with creativity &amp; passion.</span></div></footer>
+<button class="admin-launch" onclick="openAdmin()">⚙ Admin Panel</button>
+<div class="modal" id="adminModal"><div class="admin-box">
+<button class="close" onclick="closeAdmin()">Close ✕</button><h2>DN Visuals 1.0 — Admin</h2>
+<div id="loginArea"><p class="small">Demo admin access. Default password: <b>dnvisual123</b></p><label>Admin Password</label><input id="adminPass" type="password" placeholder="Enter password"><button class="btn gold" onclick="login()">Login</button></div>
+<div id="panelArea" style="display:none">
+<p class="small">यह शुरुआती demo panel है। Gallery में image URL जोड़ सकते हैं और WhatsApp नंबर सेट कर सकते हैं।</p>
+<label>Gallery image URL</label><input id="imgUrl" placeholder="https://example.com/photo.jpg">
+<label>Gallery category / caption</label><input id="imgCaption" placeholder="Portrait, Wedding, Nature...">
+<div class="admin-actions"><button class="btn gold" onclick="addPhoto()">Add Photo</button><button class="btn outline" onclick="clearAdded()">Remove Added Photos</button></div>
+<hr style="border-color:#30291d;margin:22px 0">
+<label>WhatsApp number (country code सहित, जैसे 919876543210)</label><input id="waNumber" placeholder="918169845484">
+<button class="btn gold" onclick="saveWhatsApp()">Save WhatsApp</button>
+<p class="small">ध्यान दें: यह front-end demo है। Admin password और content browser में ही रहते हैं; सुरक्षित multi-user admin के लिए backend/database और hosting setup चाहिए।</p>
+</div></div></div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const pass='dnvisual123';
+function openAdmin(){document.getElementById('adminModal').classList.add('show')}
+function closeAdmin(){document.getElementById('adminModal').classList.remove('show')}
+function login(){if(document.getElementById('adminPass').value===pass){document.getElementById('loginArea').style.display='none';document.getElementById('panelArea').style.display='block';}else alert('Wrong password');}
+function getPhotos(){try{return JSON.parse(localStorage.getItem('dnv_photos')||'[]')}catch(e){return []}}
+function renderPhotos(){const grid=document.getElementById('galleryGrid');getPhotos().forEach((p,i)=>{if(document.getElementById('added-'+i))return;const card=document.createElement('div');card.className='photo';card.id='added-'+i;const img=document.createElement('img');img.src=p.url;img.alt=p.caption||'Gallery photo';const tag=document.createElement('span');tag.className='tag';tag.textContent=p.caption||'Gallery';card.append(img,tag);grid.append(card)})}
+function addPhoto(){const url=document.getElementById('imgUrl').value.trim(),caption=document.getElementById('imgCaption').value.trim();if(!/^https?:\\/\\//i.test(url)){alert('Please enter a valid image URL');return}const photos=getPhotos();photos.push({url,caption});localStorage.setItem('dnv_photos',JSON.stringify(photos));renderPhotos();document.getElementById('imgUrl').value='';document.getElementById('imgCaption').value='';alert('Photo added on this browser.')}
+function clearAdded(){localStorage.removeItem('dnv_photos');document.querySelectorAll('[id^="added-"]').forEach(e=>e.remove())}
+function saveWhatsApp(){let n=document.getElementById('waNumber').value.replace(/\\D/g,'');if(n.length<10){alert('Enter a valid number with country code');return}localStorage.setItem('dnv_wa',n);updateWA();alert('WhatsApp link updated on this browser.')}
+function updateWA(){const n=localStorage.getItem('dnv_wa');if(n)document.getElementById('whatsappLink').href='https://wa.me/'+n}
+renderPhotos();updateWA();
+</script>
+</body></html>
